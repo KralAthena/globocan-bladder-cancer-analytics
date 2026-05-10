@@ -1,0 +1,61 @@
+Country,WHO_Region,Continent,Population_M,New_Cases_2022,Deaths_2022,Incidence_Rate_Per_100K,Mortality_Rate_Per_100K,Five_Year_Survival_Pct,Male_Pct,Median_Age_At_Diagnosis,Smoking_Prevalence_Pct,Registry_Quality
+United States,AMRO,Americas,331.9,82290,16710,25.0,5.0,77.0,76,73,14.0,High
+China,WPRO,Asia,1412.0,92000,43000,10.7,3.6,68.0,78,68,25.6,Medium
+India,SEARO,Asia,1408.0,27000,16000,4.2,2.0,45.0,80,65,11.5,Low
+Germany,EURO,Europe,83.2,30900,6200,29.0,6.0,76.0,77,74,23.8,High
+Italy,EURO,Europe,59.6,29200,6400,35.2,7.5,78.0,79,73,20.0,High
+Japan,WPRO,Asia,125.7,22700,8400,14.8,4.8,73.0,76,74,17.8,High
+France,EURO,Europe,67.8,13300,5100,17.1,5.6,74.0,78,73,25.3,High
+United Kingdom,EURO,Europe,67.3,12300,5500,15.0,5.4,55.0,75,73,14.6,High
+Spain,EURO,Europe,47.4,22300,4800,36.7,7.2,75.0,83,72,22.0,High
+Canada,AMRO,Americas,38.2,12300,2800,22.5,4.9,75.0,76,73,12.0,High
+Turkey,EURO,Asia,85.3,15600,4800,19.7,5.7,65.0,82,68,28.0,Medium
+Egypt,EMRO,Africa,109.3,14600,8200,15.0,7.5,40.0,72,60,22.0,Low
+Poland,EURO,Europe,37.7,8200,4000,18.0,8.2,60.0,78,72,24.0,High
+Brazil,AMRO,Americas,214.3,11200,4600,7.5,2.5,62.0,75,70,12.8,Medium
+Belgium,EURO,Europe,11.6,3900,900,29.0,6.0,76.0,78,73,19.4,High
+Netherlands,EURO,Europe,17.5,7100,1700,26.0,5.8,72.0,76,73,18.5,High
+Denmark,EURO,Europe,5.9,3100,650,34.2,7.5,73.0,74,74,15.8,High
+Greece,EURO,Europe,10.4,3500,1200,28.0,8.0,68.0,80,72,27.3,High
+Australia,WPRO,Oceania,25.7,3400,900,14.3,3.2,72.0,76,74,11.2,High
+South Korea,WPRO,Asia,51.7,5600,1700,12.6,3.6,76.0,78,70,19.3,High
+Russia,EURO,Europe,144.1,17500,8600,11.0,5.5,55.0,76,70,26.0,Medium
+Iran,EMRO,Asia,87.9,5800,2700,10.8,4.2,55.0,80,65,12.0,Medium
+Saudi Arabia,EMRO,Asia,36.0,1800,700,7.5,2.2,60.0,78,62,14.5,Medium
+Pakistan,EMRO,Asia,231.4,6500,4200,5.0,2.8,35.0,76,60,19.1,Low
+Bangladesh,SEARO,Asia,169.4,4200,2800,4.5,2.2,32.0,78,62,18.0,Low
+Indonesia,SEARO,Asia,273.8,6800,3900,3.8,1.9,42.0,77,63,24.0,Low
+Mexico,AMRO,Americas,130.0,5100,2200,5.6,2.0,58.0,74,68,7.6,Medium
+Argentina,AMRO,Americas,46.0,4900,1700,13.2,4.5,65.0,76,70,18.3,Medium
+Colombia,AMRO,Americas,51.9,2200,900,5.8,2.0,58.0,75,68,7.0,Medium
+Nigeria,AFRO,Africa,218.5,3200,2400,2.5,1.5,22.0,72,58,5.6,Low
+South Africa,AFRO,Africa,59.9,2800,1600,6.5,3.2,38.0,73,63,20.0,Low
+Kenya,AFRO,Africa,54.0,1200,900,3.8,2.5,28.0,70,60,11.6,Low
+Ethiopia,AFRO,Africa,123.4,1500,1200,2.0,1.5,20.0,72,58,5.0,Low
+Morocco,EMRO,Africa,37.5,3200,1800,12.5,5.8,48.0,78,65,15.0,Low
+Sweden,EURO,Europe,10.4,3500,900,22.0,5.5,75.0,74,75,7.2,High
+Norway,EURO,Europe,5.4,1800,450,20.5,5.0,76.0,74,74,10.0,High
+Switzerland,EURO,Europe,8.7,2600,550,19.0,4.5,77.0,76,74,20.0,High
+Austria,EURO,Europe,9.0,2400,580,18.5,4.8,74.0,77,73,22.0,High
+Czech Republic,EURO,Europe,10.7,2700,950,17.5,6.0,68.0,78,72,23.8,High
+Hungary,EURO,Europe,9.7,2800,1100,19.8,7.8,62.0,80,71,25.0,High
+Romania,EURO,Europe,19.3,3300,1700,13.0,6.5,55.0,79,70,22.0,Medium
+Portugal,EURO,Europe,10.3,2100,700,16.0,5.0,72.0,80,72,16.5,High
+Israel,EURO,Asia,9.4,2200,500,18.5,4.0,78.0,76,72,16.0,High
+Lebanon,EMRO,Asia,5.5,1100,450,24.0,8.0,55.0,82,68,37.6,Medium
+Iraq,EMRO,Asia,43.5,2800,1700,10.2,5.5,38.0,78,62,20.0,Low
+Thailand,SEARO,Asia,71.8,3200,1500,5.5,2.2,58.0,74,66,19.1,Medium
+Vietnam,WPRO,Asia,98.2,3000,1400,4.8,1.8,52.0,76,65,22.5,Medium
+Philippines,WPRO,Asia,113.9,2900,1600,3.5,1.6,45.0,75,63,22.7,Low
+Malaysia,WPRO,Asia,32.8,1500,700,5.8,2.5,55.0,77,66,21.3,Medium
+Singapore,WPRO,Asia,5.9,650,200,9.2,2.5,72.0,76,70,11.0,High
+New Zealand,WPRO,Oceania,5.1,700,170,11.5,3.0,74.0,75,73,12.5,High
+Cuba,AMRO,Americas,11.3,1300,600,12.0,5.0,55.0,76,70,18.0,Medium
+Peru,AMRO,Americas,33.7,1200,600,5.0,2.2,52.0,74,67,5.0,Medium
+Chile,AMRO,Americas,19.5,1600,600,8.5,3.0,62.0,76,69,15.0,Medium
+UAE,EMRO,Asia,9.9,350,100,5.2,1.5,70.0,80,62,15.0,Medium
+Ghana,AFRO,Africa,33.5,800,550,3.2,2.0,25.0,71,58,4.5,Low
+Tanzania,AFRO,Africa,63.6,900,700,2.2,1.5,18.0,70,57,8.0,Low
+Uganda,AFRO,Africa,47.2,600,450,2.5,1.7,20.0,72,56,5.0,Low
+Jordan,EMRO,Asia,11.1,700,280,9.0,3.5,60.0,78,65,29.0,Medium
+Tunisia,EMRO,Africa,12.0,1400,650,13.0,5.5,50.0,82,66,26.0,Medium

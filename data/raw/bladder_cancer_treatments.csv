@@ -1,0 +1,17 @@
+Treatment,Treatment_Type,Indication,Stage_Applicability,Response_Rate_Pct,Five_Year_OS_Pct,Common_Side_Effects,Key_Notes,FDA_Approved
+TURBT (Transurethral Resection),Surgery,Non-muscle-invasive (NMIBC),"Ta, T1, CIS",85.0,75.0,"Bladder perforation, bleeding, urethral stricture",First-line diagnostic and therapeutic procedure,True
+Intravesical BCG Therapy,Immunotherapy,High-risk NMIBC,"CIS, high-risk Ta/T1",70.0,55.0,"Cystitis, hematuria, BCG sepsis (rare), flu-like symptoms",Gold standard for high-risk NMIBC; global BCG shortage,True
+Intravesical Chemotherapy,Chemotherapy,Low/intermediate-risk NMIBC,"Ta, low-risk T1",75.0,60.0,"Chemical cystitis, frequency, urgency",Mitomycin C or gemcitabine instillation post-TURBT,True
+Radical Cystectomy,Surgery,Muscle-invasive (MIBC),T2-T4a,70.0,50.0,"Urinary diversion, sexual dysfunction, bowel complications",Complete bladder removal + lymph node dissection,True
+Neoadjuvant Chemotherapy,Chemotherapy,MIBC (pre-surgery),T2-T4a,65.0,50.0,"Neutropenia, nephrotoxicity, nausea, neuropathy",Cisplatin-based (GC or MVAC) before radical cystectomy,True
+Trimodal Therapy (TMT),Multimodal,Bladder-sparing alternative,T2-T3,60.0,48.0,"Radiation fibrosis, cystitis, bowel effects",TURBT + concurrent chemoradiation; bladder preservation,True
+Pembrolizumab (Keytruda),Immunotherapy,Advanced / metastatic,"Locally advanced, metastatic",40.0,20.0,"Immune-related: colitis, pneumonitis, thyroid dysfunction",PD-1 inhibitor; FDA-approved for 2nd-line and BCG-unresponsive NMIBC,True
+Atezolizumab (Tecentriq),Immunotherapy,Advanced / metastatic,"Locally advanced, metastatic",38.0,18.0,"Immune-related AEs, fatigue, rash",PD-L1 inhibitor; FDA approval history complex (label changes),True
+Avelumab (Bavencio) Maintenance,Immunotherapy,Maintenance after 1L chemo,Metastatic,55.0,25.0,"Infusion reactions, immune-related AEs",First-line maintenance; improved OS in JAVELIN Bladder 100 trial,True
+Enfortumab Vedotin (Padcev),Targeted Therapy,Advanced / metastatic,"Locally advanced, metastatic",52.0,22.0,"Peripheral neuropathy, skin reactions, hyperglycemia",Antibody-drug conjugate targeting Nectin-4; breakthrough therapy,True
+Erdafitinib (Balversa),Targeted Therapy,FGFR-altered advanced,Metastatic (FGFR2/3),40.0,18.0,"Hyperphosphatemia, nail toxicity, dry mouth, retinal detachment (rare)",First FDA-approved targeted therapy for bladder cancer (FGFR),True
+Nivolumab (Opdivo),Immunotherapy,Adjuvant post-cystectomy,High-risk MIBC post-surgery,60.0,35.0,"Immune-related AEs, fatigue",FDA-approved adjuvant immunotherapy (CheckMate 274 trial),True
+Cisplatin-Based Combination (GC/MVAC),Chemotherapy,First-line metastatic,Metastatic,60.0,15.0,"Nephrotoxicity, myelosuppression, emesis, ototoxicity",Standard 1st-line for cisplatin-eligible patients,True
+Carboplatin-Based Combination,Chemotherapy,Cisplatin-ineligible,Metastatic,45.0,10.0,"Myelosuppression, fatigue, less nephrotoxicity than cisplatin",Alternative for patients with renal impairment or poor performance,True
+Blue Light Cystoscopy (BLC),Diagnostic,Enhanced detection,NMIBC (CIS),92.0,88.0,Minimal; related to cystoscopy procedure,Hexaminolevulinate + blue light; detects 30% more CIS than white light,True
+Sacituzumab Govitecan (Trodelvy),Targeted Therapy,Advanced (clinical trials),Metastatic (Trop-2+),35.0,14.0,"Neutropenia, diarrhea, nausea",Trop-2 directed ADC; ongoing trials in bladder cancer,False

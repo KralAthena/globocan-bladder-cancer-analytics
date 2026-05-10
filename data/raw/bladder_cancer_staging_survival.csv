@@ -1,0 +1,21 @@
+Stage,TNM_Classification,Stage_Description,Income_Region,One_Year_Survival_Pct,Five_Year_Survival_Pct,Ten_Year_Survival_Pct,Typical_Treatment,Pct_Diagnosed_At_Stage
+Stage 0 (Ta/Tis),Ta/Tis,Non-invasive papillary / CIS,High-Income,99.0,96.0,90.0,TURBT + intravesical BCG/chemo,50
+Stage 0 (Ta/Tis),Ta/Tis,Non-invasive papillary / CIS,Upper-Middle,97.0,88.0,78.0,TURBT + intravesical BCG,35
+Stage 0 (Ta/Tis),Ta/Tis,Non-invasive papillary / CIS,Lower-Middle,93.0,75.0,60.0,TURBT ± intravesical therapy,20
+Stage 0 (Ta/Tis),Ta/Tis,Non-invasive papillary / CIS,Low-Income,85.0,58.0,40.0,TURBT (limited availability),10
+Stage I (T1),T1N0M0,Tumor invades subepithelial tissue,High-Income,97.0,88.0,78.0,TURBT + BCG ± re-TURBT; radical cystectomy if high-risk,20
+Stage I (T1),T1N0M0,Tumor invades subepithelial tissue,Upper-Middle,94.0,78.0,65.0,TURBT + BCG,18
+Stage I (T1),T1N0M0,Tumor invades subepithelial tissue,Lower-Middle,88.0,62.0,48.0,TURBT ± BCG,12
+Stage I (T1),T1N0M0,Tumor invades subepithelial tissue,Low-Income,75.0,42.0,28.0,TURBT (often delayed),8
+Stage II (T2),T2N0M0,Tumor invades muscularis propria,High-Income,88.0,63.0,50.0,Radical cystectomy + neoadjuvant cisplatin-based chemo,15
+Stage II (T2),T2N0M0,Tumor invades muscularis propria,Upper-Middle,80.0,50.0,38.0,Radical cystectomy + chemo,18
+Stage II (T2),T2N0M0,Tumor invades muscularis propria,Lower-Middle,68.0,35.0,22.0,Cystectomy ± chemo,22
+Stage II (T2),T2N0M0,Tumor invades muscularis propria,Low-Income,52.0,20.0,10.0,Surgery (often delayed/unavailable),28
+Stage III (T3-T4a),T3-4aN0M0,Tumor extends beyond bladder wall,High-Income,72.0,36.0,22.0,Neoadjuvant chemo + radical cystectomy + lymphadenectomy,10
+Stage III (T3-T4a),T3-4aN0M0,Tumor extends beyond bladder wall,Upper-Middle,58.0,25.0,14.0,Chemo + cystectomy,15
+Stage III (T3-T4a),T3-4aN0M0,Tumor extends beyond bladder wall,Lower-Middle,42.0,15.0,7.0,Chemo ± cystectomy,22
+Stage III (T3-T4a),T3-4aN0M0,Tumor extends beyond bladder wall,Low-Income,28.0,8.0,3.0,Palliative chemo (limited),30
+Stage IV (T4b/N+/M+),T4b/N+/M1,Metastatic / lymph node spread,High-Income,45.0,15.0,5.0,Cisplatin-based chemo + immunotherapy (pembrolizumab/atezolizumab) + palliative,5
+Stage IV (T4b/N+/M+),T4b/N+/M1,Metastatic / lymph node spread,Upper-Middle,32.0,8.0,2.5,Chemo + immunotherapy ± palliative,14
+Stage IV (T4b/N+/M+),T4b/N+/M1,Metastatic / lymph node spread,Lower-Middle,20.0,4.0,1.0,Chemo + palliative care,24
+Stage IV (T4b/N+/M+),T4b/N+/M1,Metastatic / lymph node spread,Low-Income,12.0,2.0,0.5,Palliative care (often limited),34

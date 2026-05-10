@@ -1,0 +1,18 @@
+Year,Global_New_Cases,Global_Deaths,Male_Cases,Female_Cases,Age_Standardized_Incidence_Per_100K,Age_Standardized_Mortality_Per_100K,Highest_Burden_Region,Key_Notes
+2000,336000,132000,260000,76000,9.0,3.5,Europe,Baseline pre-smoking-reduction era; schistosomiasis still high in Africa
+2002,357000,137000,278000,79000,9.2,3.5,Europe,Increasing awareness of occupational risks
+2004,370000,142000,288000,82000,9.3,3.4,Europe,BCG therapy becoming gold standard for NMIBC
+2006,385000,148000,300000,85000,9.4,3.4,Europe,Rise in Asia due to smoking prevalence increase
+2008,400000,153000,312000,88000,9.5,3.3,Europe,Improved diagnostics → higher detection rates
+2010,415000,158000,323000,92000,9.5,3.3,Europe,Molecular subtyping research accelerates
+2012,430000,165000,335000,95000,9.6,3.3,Europe,GLOBOCAN estimates; immunotherapy clinical trials begin
+2014,442000,170000,344000,98000,9.6,3.2,Europe,First checkpoint inhibitor trials in bladder cancer
+2016,455000,176000,354000,101000,9.5,3.2,Europe / Americas,Atezolizumab FDA approval for advanced bladder cancer (2016)
+2018,475000,180000,370000,105000,9.5,3.1,Europe / Americas,Pembrolizumab approved; paradigm shift in metastatic treatment
+2020,490000,185000,382000,108000,9.4,3.0,Europe / Asia,COVID-19 delays in diagnosis and treatment worldwide
+2022,614000,220000,478000,136000,9.4,3.1,Europe / Asia,GLOBOCAN 2022 official estimate; 10th most common cancer globally
+2024,630000,225000,490000,140000,9.3,3.0,Asia / Europe,Enfortumab vedotin + pembrolizumab transforming 1st-line metastatic care
+2026,650000,230000,505000,145000,9.2,3.0,Asia / Europe,Projected: ADC combinations; FGFR-targeted therapies expanding
+2030,700000,245000,545000,155000,9.0,2.9,Asia,Projected: aging populations drive incidence; Asia surpasses Europe
+2035,750000,260000,583000,167000,8.8,2.8,Asia,Projected: smoking declines offset by population aging
+2040,810000,280000,630000,180000,8.6,2.7,Asia,Projected (IARC): 30% increase from 2022; AI-assisted diagnostics standard

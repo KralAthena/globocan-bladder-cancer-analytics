@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "globocan-bladder-cancer-analytics"
+version = "0.1.0"
+description = "GLOBOCAN 2022 mesane kanseri verisi için analiz hattı ve Streamlit paneli."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Data Analytics Engineer" }]
+dependencies = [
+  "pandas",
+  "numpy",
+  "matplotlib",
+  "plotly",
+  "seaborn",
+  "scipy",
+  "statsmodels",
+  "pycountry",
+  "country_converter",
+  "jupyter",
+  "streamlit",
+  "pydantic",
+  "python-dateutil",
+  "tabulate",
+]
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

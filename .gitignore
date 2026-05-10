@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Data outputs
+data/processed/*.csv
+outputs/figures/*
+outputs/tables/*
+outputs/reports/schema_audit_report.md
+outputs/reports/data_dictionary.md
+outputs/reports/executive_summary.md
+outputs/reports/findings_report.md
+outputs/reports/preprocessing_log.md
+outputs/reports/country_briefs/*.md
+outputs/reports/booklets/*
+!outputs/figures/.gitkeep
+!outputs/tables/.gitkeep
+!outputs/reports/.gitkeep
+!outputs/reports/country_briefs/.gitkeep
+!outputs/reports/booklets/.gitkeep
+!data/processed/.gitkeep
+!data/raw/.gitkeep
+!data/external/.gitkeep

@@ -1,0 +1,11 @@
+Subtype,Frequency_Pct,Molecular_Classification,Description,Primary_Treatment,Prognosis,Key_Genetic_Alterations
+Urothelial Carcinoma (Transitional Cell),90.0,Luminal Papillary / Luminal / Basal-Squamous / Neuronal,Most common type; arises from transitional epithelium lining the bladder,"Surgery (TURBT or cystectomy), BCG, chemo, immunotherapy",Moderate-Good,"FGFR3, TP53, RB1, PIK3CA, TERT promoter"
+Squamous Cell Carcinoma (SCC),3.5,Basal-Squamous,"Associated with chronic irritation, schistosomiasis; more common in Egypt/Africa",Radical cystectomy (poor response to standard chemo),Poor,"TP53, PIK3CA, CDKN2A"
+Adenocarcinoma,2.0,Luminal,Arises from urachal remnants or glandular metaplasia; rare,Radical cystectomy ± 5-FU-based chemo,Poor,"TP53, KRAS, CTNNB1"
+Small Cell / Neuroendocrine,1.0,Neuronal,Highly aggressive; similar to small cell lung cancer,Cisplatin-etoposide + surgery or radiation,Very Poor,"RB1, TP53, MYCL1"
+Micropapillary Variant,1.5,Luminal,Aggressive urothelial variant with high propensity for lymphovascular invasion,Early radical cystectomy recommended,Poor,"ERBB2, TP53"
+Sarcomatoid Variant,0.5,Basal-Squamous,Contains both carcinomatous and sarcomatous elements; very rare and aggressive,Radical cystectomy + chemo; poor response overall,Very Poor,"TP53, complex karyotype"
+Plasmacytoid Variant,0.3,Basal-Squamous,Rare aggressive variant; often presents at advanced stage with peritoneal spread,Radical cystectomy + neoadjuvant chemo,Very Poor,"CDH1, TP53"
+Nested Variant,0.5,Luminal,Deceptively bland-looking on biopsy; often diagnosed at advanced stage,Radical cystectomy,Moderate,"TERT, HRAS"
+Lymphoepithelioma-like,0.4,Basal-Squamous,Rare; resembles nasopharyngeal carcinoma; better response to chemo,Chemo + surgery (bladder-sparing possible),Moderate-Good,TP53
+Urachal Carcinoma,0.3,—,Arises from urachal remnant at bladder dome; often adenocarcinomatous,Partial cystectomy + en-bloc urachal excision,Moderate,"GNAS, KRAS"

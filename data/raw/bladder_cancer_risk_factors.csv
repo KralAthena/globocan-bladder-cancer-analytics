@@ -1,0 +1,17 @@
+Risk_Factor,Category,Relative_Risk,Population_Attributable_Fraction_Pct,Evidence_Level,Description,Modifiable
+Tobacco Smoking,Lifestyle,3.5,50.0,Strong,Smoking is the single largest risk factor — accounts for ~50% of cases; carcinogens excreted in urine,True
+Occupational Exposure,Environmental,2.5,18.0,Strong,"Aromatic amines, PAHs in dye, rubber, leather, textile, paint industries; latency 15-40 years",True
+Arsenic in Drinking Water,Environmental,2.8,5.0,Strong,Chronic arsenic exposure (>50 µg/L) from contaminated groundwater; endemic in parts of Asia/Americas,True
+Schistosomiasis Infection,Biological,5.0,3.0,Strong,S. haematobium causes chronic bladder inflammation → squamous cell carcinoma; endemic in Africa/Middle East,True
+Age (55+),Demographic,4.0,35.0,Strong,Median age at diagnosis is 73; incidence increases exponentially after age 55,False
+Male Sex,Demographic,3.8,25.0,Strong,"Males 3-4× more likely than females due to smoking, occupational exposure, hormone differences",False
+Chronic UTI / Bladder Stones,Medical,1.8,4.0,Moderate,Chronic inflammation and irritation increase risk of squamous cell carcinoma,True
+Prior Pelvic Radiation,Medical,2.0,2.0,Moderate,"Radiation therapy for cervical, rectal, or prostate cancer increases bladder cancer risk",False
+Cyclophosphamide Use,Medical,4.5,1.0,Strong,Alkylating chemotherapy agent; metabolite acrolein damages bladder urothelium,False
+Pioglitazone (Diabetes Drug),Medical,1.2,0.5,Limited,Possible increased risk with prolonged use (>2 years); debated in literature,True
+Chlorinated Water Byproducts,Environmental,1.4,2.0,Moderate,Trihalomethanes (THMs) from water chlorination; meta-analysis shows modest risk increase,True
+Family History / Genetics,Genetic,1.8,8.0,Moderate,"First-degree relatives with bladder cancer → 2× risk; NAT2 slow acetylator, GSTM1 null genotypes",False
+Low Fluid Intake,Lifestyle,1.5,4.0,Moderate,Concentrated urine prolongs contact of carcinogens with urothelium,True
+Aristolochic Acid (Herbal),Environmental,6.0,1.5,Strong,Found in some traditional herbal medicines; potent mutagen causing upper tract urothelial carcinoma,True
+Race / Ethnicity (White),Demographic,2.0,10.0,Moderate,"White populations have higher incidence, but Black patients have worse survival outcomes",False
+Hair Dye Use (Personal),Lifestyle,1.1,1.0,Limited,Conflicting evidence; personal use shows minimal risk; occupational hairdresser exposure slightly higher,True
