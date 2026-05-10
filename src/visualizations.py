@@ -41,7 +41,11 @@ def create_all_figures(master_df: pd.DataFrame) -> None:
 
     if country_col and incidence_col:
         top_inc = (
-            master_df[[country_col, incidence_col]].dropna().groupby(country_col)[incidence_col].sum().nlargest(10)
+            master_df[[country_col, incidence_col]]
+            .dropna()
+            .groupby(country_col)[incidence_col]
+            .sum()
+            .nlargest(10)
         )
         plt.figure(figsize=(12, 6))
         sns.barplot(x=top_inc.values, y=top_inc.index, color="#2F6BAA")
@@ -52,7 +56,11 @@ def create_all_figures(master_df: pd.DataFrame) -> None:
 
     if country_col and mortality_col:
         top_m = (
-            master_df[[country_col, mortality_col]].dropna().groupby(country_col)[mortality_col].sum().nlargest(10)
+            master_df[[country_col, mortality_col]]
+            .dropna()
+            .groupby(country_col)[mortality_col]
+            .sum()
+            .nlargest(10)
         )
         plt.figure(figsize=(12, 6))
         sns.barplot(x=top_m.values, y=top_m.index, color="#B22222")
@@ -63,7 +71,14 @@ def create_all_figures(master_df: pd.DataFrame) -> None:
 
     if sex_col and incidence_col:
         plt.figure(figsize=(8, 5))
-        sns.barplot(data=master_df, x=sex_col, y=incidence_col, estimator="mean", errorbar=None, palette="Set2")
+        sns.barplot(
+            data=master_df,
+            x=sex_col,
+            y=incidence_col,
+            estimator="mean",
+            errorbar=None,
+            palette="Set2",
+        )
         plt.title("Cinsiyete Göre İnsidans Karşılaştırması")
         plt.xlabel("Cinsiyet")
         plt.ylabel("Ortalama İnsidans")
@@ -71,7 +86,9 @@ def create_all_figures(master_df: pd.DataFrame) -> None:
 
     if age_col and incidence_col:
         plt.figure(figsize=(12, 5))
-        age_summary = master_df.groupby(age_col)[incidence_col].mean(numeric_only=True).reset_index()
+        age_summary = (
+            master_df.groupby(age_col)[incidence_col].mean(numeric_only=True).reset_index()
+        )
         sns.barplot(data=age_summary, x=age_col, y=incidence_col, color="#4C72B0")
         plt.xticks(rotation=45, ha="right")
         plt.title("Yaş Grubuna Göre Dağılım (Ortalama İnsidans)")
@@ -79,14 +96,25 @@ def create_all_figures(master_df: pd.DataFrame) -> None:
 
     if incidence_col and mortality_col:
         plt.figure(figsize=(8, 6))
-        sns.scatterplot(data=master_df, x=incidence_col, y=mortality_col, hue="region" if "region" in cols else None)
+        sns.scatterplot(
+            data=master_df,
+            x=incidence_col,
+            y=mortality_col,
+            hue="region" if "region" in cols else None,
+        )
         plt.title("Mortalite ve İnsidans")
         _savefig("mortality_vs_incidence_scatter.png")
 
-        corr_cols = [c for c in [incidence_col, mortality_col, "mortality_incidence_ratio", "burden_score"] if c in cols]
+        corr_cols = [
+            c
+            for c in [incidence_col, mortality_col, "mortality_incidence_ratio", "burden_score"]
+            if c in cols
+        ]
         if len(corr_cols) >= 2:
             plt.figure(figsize=(7, 5))
-            sns.heatmap(master_df[corr_cols].corr(numeric_only=True), annot=True, cmap="coolwarm", fmt=".2f")
+            sns.heatmap(
+                master_df[corr_cols].corr(numeric_only=True), annot=True, cmap="coolwarm", fmt=".2f"
+            )
             plt.title("Korelasyon Isı Haritası")
             _savefig("heatmap_country_metrics.png")
 
@@ -121,7 +149,9 @@ def create_all_figures(master_df: pd.DataFrame) -> None:
         map_fig.write_html(FIGURES_DIR / "choropleth_mortality.html")
 
     if "region" in cols and incidence_col:
-        region_summary = master_df.groupby("region")[incidence_col].sum().sort_values(ascending=False)
+        region_summary = (
+            master_df.groupby("region")[incidence_col].sum().sort_values(ascending=False)
+        )
         plt.figure(figsize=(10, 5))
         sns.barplot(x=region_summary.index, y=region_summary.values, color="#4C72B0")
         plt.xticks(rotation=30, ha="right")
@@ -140,7 +170,12 @@ def create_all_figures(master_df: pd.DataFrame) -> None:
         _savefig("rates_violin.png")
 
     if country_col and "burden_score" in cols:
-        ranked = master_df.groupby(country_col)["burden_score"].mean().sort_values(ascending=False).head(15)
+        ranked = (
+            master_df.groupby(country_col)["burden_score"]
+            .mean()
+            .sort_values(ascending=False)
+            .head(15)
+        )
         plt.figure(figsize=(12, 7))
         plt.hlines(y=ranked.index, xmin=0, xmax=ranked.values, color="#1f77b4")
         plt.plot(ranked.values, ranked.index, "o")
@@ -182,7 +217,9 @@ def create_all_figures(master_df: pd.DataFrame) -> None:
             .unstack(fill_value=0)
         )
         if "Male" in slope.columns and "Female" in slope.columns and len(slope) > 0:
-            top_countries = slope.assign(total=slope["Male"] + slope["Female"]).nlargest(10, "total")
+            top_countries = slope.assign(total=slope["Male"] + slope["Female"]).nlargest(
+                10, "total"
+            )
             plt.figure(figsize=(10, 6))
             for idx, (_, row) in enumerate(top_countries.iterrows()):
                 plt.plot([0, 1], [row["Female"], row["Male"]], marker="o", color=cm.tab20(idx % 20))
@@ -193,7 +230,9 @@ def create_all_figures(master_df: pd.DataFrame) -> None:
 
     if country_col and "burden_score" in cols and "region" in cols:
         treemap_df = (
-            master_df.groupby(["region", country_col], dropna=False)["burden_score"].mean().reset_index()
+            master_df.groupby(["region", country_col], dropna=False)["burden_score"]
+            .mean()
+            .reset_index()
         )
         treemap_df["region"] = treemap_df["region"].astype(str).str.strip()
         treemap_df[country_col] = treemap_df[country_col].astype(str).str.strip()

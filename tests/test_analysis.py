@@ -82,7 +82,9 @@ def test_build_country_benchmark() -> None:
     )
     benchmark = build_country_benchmark(df, "A")
     assert not benchmark.empty
-    assert {"metric", "selected_country", "region_median", "global_median"}.issubset(benchmark.columns)
+    assert {"metric", "selected_country", "region_median", "global_median"}.issubset(
+        benchmark.columns
+    )
 
 
 def test_generate_ai_analysis_brief() -> None:

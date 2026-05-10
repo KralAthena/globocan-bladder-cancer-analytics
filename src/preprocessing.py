@@ -29,7 +29,9 @@ def _normalize_categorical(df: pd.DataFrame, col: str) -> None:
     df[col] = df[col].where(df[col].notna(), None)
     df[col] = df[col].map(lambda v: normalize_text(v) if v is not None else None)
     if "sex" in col:
-        df[col] = df[col].map(lambda x: SEX_MAP.get(str(x).lower(), str(x).title()) if x is not None else None)
+        df[col] = df[col].map(
+            lambda x: SEX_MAP.get(str(x).lower(), str(x).title()) if x is not None else None
+        )
 
 
 def clean_single_dataframe(df: pd.DataFrame, source_file: str) -> tuple[pd.DataFrame, list[str]]:
@@ -44,7 +46,9 @@ def clean_single_dataframe(df: pd.DataFrame, source_file: str) -> tuple[pd.DataF
     metric_cols = [
         col
         for col in work.columns
-        if any(k in col for k in ["incidence", "mortality", "death", "case", "rate", "asr", "crude"])
+        if any(
+            k in col for k in ["incidence", "mortality", "death", "case", "rate", "asr", "crude"]
+        )
     ]
     for col in metric_cols:
         work[col] = safe_to_numeric(work[col])
@@ -60,7 +64,9 @@ def clean_single_dataframe(df: pd.DataFrame, source_file: str) -> tuple[pd.DataF
     return work, logs
 
 
-def build_master_dataset(output_path: Path = PROCESSED_DATA_DIR / "cleaned_master.csv") -> PreprocessResult:
+def build_master_dataset(
+    output_path: Path = PROCESSED_DATA_DIR / "cleaned_master.csv",
+) -> PreprocessResult:
     ensure_directories()
     logger = setup_logging()
     datasets = load_all_csvs()

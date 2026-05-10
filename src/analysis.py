@@ -66,7 +66,9 @@ def compute_data_quality_metrics(df: pd.DataFrame) -> dict[str, object]:
     coverage = {"iso3_coverage_ratio": None, "mapped_country_count": 0, "unmapped_country_count": 0}
     unmapped: list[str] = []
     if country_col:
-        countries = sorted({str(v).strip() for v in df[country_col].dropna().unique() if str(v).strip()})
+        countries = sorted(
+            {str(v).strip() for v in df[country_col].dropna().unique() if str(v).strip()}
+        )
         mapped = [country_to_iso3(c) for c in countries]
         mapped_count = sum(1 for m in mapped if m)
         unmapped = [c for c, m in zip(countries, mapped, strict=False) if not m]
@@ -106,7 +108,9 @@ def generate_dynamic_insights(df: pd.DataFrame) -> list[str]:
     if incidence_col and mortality_col:
         corr = df[[incidence_col, mortality_col]].corr(numeric_only=True).iloc[0, 1]
         if not np.isnan(corr):
-            insights.append(f"İnsidans–mortalite birlikte hareketi (betimsel korelasyon): {corr:.2f}.")
+            insights.append(
+                f"İnsidans–mortalite birlikte hareketi (betimsel korelasyon): {corr:.2f}."
+            )
 
     if "mortality_incidence_ratio" in df.columns and country_col:
         mir_top = (
@@ -122,20 +126,34 @@ def generate_dynamic_insights(df: pd.DataFrame) -> list[str]:
             insights.append(f"En yüksek mortalite/insidans oranı gözlemi: {mir_top[0]}.")
 
     if "male_female_gap" in df.columns:
-        mean_gap = float(df["male_female_gap"].dropna().mean()) if df["male_female_gap"].notna().any() else np.nan
+        mean_gap = (
+            float(df["male_female_gap"].dropna().mean())
+            if df["male_female_gap"].notna().any()
+            else np.nan
+        )
         if not np.isnan(mean_gap):
             direction = "erkek tarafı daha yüksek" if mean_gap > 0 else "kadın tarafı daha yüksek"
-            insights.append(f"Cinsiyet farkı yönü ortalama olarak {direction} (ölçü: {mean_gap:.2f}).")
+            insights.append(
+                f"Cinsiyet farkı yönü ortalama olarak {direction} (ölçü: {mean_gap:.2f})."
+            )
 
     if "region" in df.columns and incidence_col:
         top_region = (
-            df.groupby("region")[incidence_col].mean(numeric_only=True).sort_values(ascending=False).head(1).index
+            df.groupby("region")[incidence_col]
+            .mean(numeric_only=True)
+            .sort_values(ascending=False)
+            .head(1)
+            .index
         )
         if len(top_region):
-            insights.append(f"Mevcut filtreye göre en yüksek ortalama insidans bölgesi: {top_region[0]}.")
+            insights.append(
+                f"Mevcut filtreye göre en yüksek ortalama insidans bölgesi: {top_region[0]}."
+            )
 
     if not insights:
-        insights.append("Mevcut filtre için sağlam içgörü üretimine yetecek kadar veri sınırlı görünüyor.")
+        insights.append(
+            "Mevcut filtre için sağlam içgörü üretimine yetecek kadar veri sınırlı görünüyor."
+        )
     return insights[:5]
 
 
@@ -205,9 +223,13 @@ def generate_ai_analysis_brief(df: pd.DataFrame, metric_type: str = "auto") -> d
 
     if country_col and selected_metric_col and selected_metric_col in df.columns:
         metric_by_country = (
-            df.groupby(country_col)[selected_metric_col].mean(numeric_only=True).sort_values(ascending=False)
+            df.groupby(country_col)[selected_metric_col]
+            .mean(numeric_only=True)
+            .sort_values(ascending=False)
         )
-        top5_share = _safe_ratio(float(metric_by_country.head(5).sum()), float(metric_by_country.sum()))
+        top5_share = _safe_ratio(
+            float(metric_by_country.head(5).sum()), float(metric_by_country.sum())
+        )
         concentration_component = min(1.0, max(0.0, top5_share))
 
     missing_ratio = float(quality["missing_ratio"])
@@ -235,9 +257,7 @@ def generate_ai_analysis_brief(df: pd.DataFrame, metric_type: str = "auto") -> d
             .index.tolist()
         )
         if top_country:
-            findings.append(
-                f"Seçili metrikte en yüksek ortalama yük {top_country[0]} ülkesinde."
-            )
+            findings.append(f"Seçili metrikte en yüksek ortalama yük {top_country[0]} ülkesinde.")
 
     if "region" in df.columns and selected_metric_col and selected_metric_col in df.columns:
         top_region = (
@@ -260,15 +280,17 @@ def generate_ai_analysis_brief(df: pd.DataFrame, metric_type: str = "auto") -> d
         if not np.isnan(corr):
             findings.append(f"İnsidans-mortalite ilişkisi: {corr:.2f} (betimsel).")
             if corr > 0.7:
-                actions.append(
-                    "Erken tanı ve tedaviye erişim müdahaleleri birlikte planlanmalı."
-                )
+                actions.append("Erken tanı ve tedaviye erişim müdahaleleri birlikte planlanmalı.")
 
     if risk_level in {"Çok Yüksek", "Yüksek"}:
-        actions.append("Yüksek riskli ülke kümeleri için hedefli tarama programları hızlandırılmalı.")
+        actions.append(
+            "Yüksek riskli ülke kümeleri için hedefli tarama programları hızlandırılmalı."
+        )
         actions.append("Birinci basamakta semptom farkındalığı ve sevk zinciri güçlendirilmeli.")
     else:
-        actions.append("Mevcut izlem stratejisi sürdürülmeli ve periyodik trend kontrolleri yapılmalı.")
+        actions.append(
+            "Mevcut izlem stratejisi sürdürülmeli ve periyodik trend kontrolleri yapılmalı."
+        )
 
     if missing_ratio > 0.08:
         actions.append("Eksik veri oranı yüksek; karar öncesi veri kalite iyileştirmesi önerilir.")
@@ -288,7 +310,11 @@ def generate_ai_analysis_brief(df: pd.DataFrame, metric_type: str = "auto") -> d
 
     priority_table = pd.DataFrame()
     if country_col:
-        candidate_cols = [c for c in [incidence_col, mortality_col, "mortality_incidence_ratio"] if c and c in df.columns]
+        candidate_cols = [
+            c
+            for c in [incidence_col, mortality_col, "mortality_incidence_ratio"]
+            if c and c in df.columns
+        ]
         if candidate_cols:
             group_df = df.groupby(country_col)[candidate_cols].mean(numeric_only=True).reset_index()
             for col in candidate_cols:
@@ -309,10 +335,22 @@ def generate_ai_analysis_brief(df: pd.DataFrame, metric_type: str = "auto") -> d
                 )
 
     risk_drivers = [
-        {"bilesen": "Mortalite Baskısı", "deger": round(mortality_component * 100, 2), "agirlik": 0.35},
+        {
+            "bilesen": "Mortalite Baskısı",
+            "deger": round(mortality_component * 100, 2),
+            "agirlik": 0.35,
+        },
         {"bilesen": "MIR Baskısı", "deger": round(mir_component * 100, 2), "agirlik": 0.30},
-        {"bilesen": "Yoğunlaşma (Top 5)", "deger": round(concentration_component * 100, 2), "agirlik": 0.20},
-        {"bilesen": "Veri Kalite Cezası", "deger": round(quality_penalty * 100, 2), "agirlik": 0.15},
+        {
+            "bilesen": "Yoğunlaşma (Top 5)",
+            "deger": round(concentration_component * 100, 2),
+            "agirlik": 0.20,
+        },
+        {
+            "bilesen": "Veri Kalite Cezası",
+            "deger": round(quality_penalty * 100, 2),
+            "agirlik": 0.15,
+        },
     ]
 
     headline = f"AI Ön Değerlendirme: Risk seviyesi {risk_level} (skor: {risk_score}/100)."
@@ -366,7 +404,12 @@ def simulate_ai_policy_scenario(
         simulated[mortality_col] = pd.to_numeric(simulated[mortality_col], errors="coerce") * (
             1.0 - mortality_reduction_pct / 100.0
         )
-    if incidence_col and mortality_col and incidence_col in simulated.columns and mortality_col in simulated.columns:
+    if (
+        incidence_col
+        and mortality_col
+        and incidence_col in simulated.columns
+        and mortality_col in simulated.columns
+    ):
         denom = pd.to_numeric(simulated[incidence_col], errors="coerce").replace(0, np.nan)
         numer = pd.to_numeric(simulated[mortality_col], errors="coerce")
         simulated["mortality_incidence_ratio"] = numer / denom
@@ -452,7 +495,9 @@ def generate_metric_trend_projection(
     future_years = np.arange(last_year + 1, last_year + 1 + max(1, horizon_years))
     future_values = intercept + slope * future_years
 
-    future_df = pd.DataFrame({year_col: future_years, metric_col: future_values, "kaynak": "tahmin"})
+    future_df = pd.DataFrame(
+        {year_col: future_years, metric_col: future_values, "kaynak": "tahmin"}
+    )
     history_df = ts.copy()
     history_df["kaynak"] = "gozlem"
     series = pd.concat([history_df, future_df], ignore_index=True)
@@ -528,11 +573,24 @@ def build_country_benchmark(df: pd.DataFrame, country_name: str) -> pd.DataFrame
     selected = df[df[country_col] == country_name]
     if selected.empty:
         return pd.DataFrame()
-    selected_region = selected["region"].dropna().iloc[0] if "region" in selected.columns and selected["region"].notna().any() else None
-    region_df = df[df["region"] == selected_region] if selected_region and "region" in df.columns else pd.DataFrame()
+    selected_region = (
+        selected["region"].dropna().iloc[0]
+        if "region" in selected.columns and selected["region"].notna().any()
+        else None
+    )
+    region_df = (
+        df[df["region"] == selected_region]
+        if selected_region and "region" in df.columns
+        else pd.DataFrame()
+    )
 
     benchmark_rows: list[dict[str, object]] = []
-    metric_cols = [detected["incidence"], detected["mortality"], detected["mir"], detected["burden_score"]]
+    metric_cols = [
+        detected["incidence"],
+        detected["mortality"],
+        detected["mir"],
+        detected["burden_score"],
+    ]
     metric_cols = [c for c in metric_cols if c and c in df.columns]
 
     for metric in metric_cols:
@@ -540,7 +598,11 @@ def build_country_benchmark(df: pd.DataFrame, country_name: str) -> pd.DataFrame
             {
                 "metric": metric,
                 "selected_country": float(selected[metric].mean(numeric_only=True)),
-                "region_median": float(region_df[metric].median(numeric_only=True)) if not region_df.empty else np.nan,
+                "region_median": (
+                    float(region_df[metric].median(numeric_only=True))
+                    if not region_df.empty
+                    else np.nan
+                ),
                 "global_median": float(df[metric].median(numeric_only=True)),
             }
         )
@@ -577,9 +639,7 @@ def generate_country_brief(df: pd.DataFrame, country_name: str, audience: str = 
         axis=1,
     )
     if audience_label == "research":
-        purpose = (
-            "- Bu özet **araştırma** odaklıdır: metrik yapısı, kıyas bağlamı ve sınırlamalar vurgulanır."
-        )
+        purpose = "- Bu özet **araştırma** odaklıdır: metrik yapısı, kıyas bağlamı ve sınırlamalar vurgulanır."
     else:
         purpose = (
             "- Bu özet **yürütücü** odaklıdır: kısa yorum ve politika diline uygun çerçeve sunar."
@@ -616,9 +676,11 @@ def generate_country_brief(df: pd.DataFrame, country_name: str, audience: str = 
             "",
             "## Veri kalitesi",
             f"- Eksik gözlem oranı: {float(quality['missing_ratio']) * 100:.1f}%",
-            f"- ISO3 harita kapsamı: {float(quality['iso3_coverage_ratio']) * 100:.1f}%"
-            if quality["iso3_coverage_ratio"] is not None
-            else "- ISO3 harita kapsamı: Yok",
+            (
+                f"- ISO3 harita kapsamı: {float(quality['iso3_coverage_ratio']) * 100:.1f}%"
+                if quality["iso3_coverage_ratio"] is not None
+                else "- ISO3 harita kapsamı: Yok"
+            ),
             f"- Haritada eşlenemeyen ülke sayısı: {quality['unmapped_country_count']}",
             "- Mini seri sırası: önce ülke ortalaması, sonra bölge medyanı, en sonda küresel medyan.",
             "",
@@ -647,7 +709,9 @@ def export_country_briefs(
     country_col = detected["country"]
     if not country_col:
         return 0
-    countries = sorted({str(v).strip() for v in df[country_col].dropna().unique() if str(v).strip()})
+    countries = sorted(
+        {str(v).strip() for v in df[country_col].dropna().unique() if str(v).strip()}
+    )
     if max_countries:
         countries = countries[:max_countries]
     exported = 0
@@ -777,24 +841,30 @@ def run_analysis(master_path: Path = PROCESSED_DATA_DIR / "cleaned_master.csv") 
             TABLES_DIR / "top10_mortality.csv", index=False
         )
     if sex_col and incidence_col:
-        sex_summary = featured.groupby(sex_col, dropna=False)[incidence_col].agg(["sum", "mean", "median"])
+        sex_summary = featured.groupby(sex_col, dropna=False)[incidence_col].agg(
+            ["sum", "mean", "median"]
+        )
         sex_summary.reset_index().to_csv(TABLES_DIR / "male_female_comparison.csv", index=False)
         sex_summary.reset_index().to_csv(PROCESSED_DATA_DIR / "sex_level_summary.csv", index=False)
 
     if age_col and incidence_col:
-        featured.groupby(age_col, dropna=False)[incidence_col].agg(["sum", "mean", "median"]).reset_index().to_csv(
-            PROCESSED_DATA_DIR / "age_level_summary.csv", index=False
-        )
+        featured.groupby(age_col, dropna=False)[incidence_col].agg(
+            ["sum", "mean", "median"]
+        ).reset_index().to_csv(PROCESSED_DATA_DIR / "age_level_summary.csv", index=False)
 
     if "region" in featured.columns and incidence_col:
-        featured.groupby("region", dropna=False)[incidence_col].agg(["sum", "mean", "median"]).reset_index().to_csv(
-            PROCESSED_DATA_DIR / "region_level_summary.csv", index=False
-        )
+        featured.groupby("region", dropna=False)[incidence_col].agg(
+            ["sum", "mean", "median"]
+        ).reset_index().to_csv(PROCESSED_DATA_DIR / "region_level_summary.csv", index=False)
 
     if country_col:
         metric_candidates = [col for col in [incidence_col, mortality_col, "burden_score"] if col]
-        country_summary = featured.groupby(country_col, dropna=False)[metric_candidates].mean(numeric_only=True)
-        country_summary.reset_index().to_csv(PROCESSED_DATA_DIR / "country_level_summary.csv", index=False)
+        country_summary = featured.groupby(country_col, dropna=False)[metric_candidates].mean(
+            numeric_only=True
+        )
+        country_summary.reset_index().to_csv(
+            PROCESSED_DATA_DIR / "country_level_summary.csv", index=False
+        )
 
     metric_cols = [
         c
@@ -830,12 +900,16 @@ def _write_data_dictionary(df: pd.DataFrame) -> None:
             {
                 "sutun": col,
                 "metrik_tipi": metric_type,
-                "ulkeler_arasi_kiyas": "Evet" if "asr" in col_lower or "rate" in col_lower else "Duruma bağlı",
+                "ulkeler_arasi_kiyas": (
+                    "Evet" if "asr" in col_lower or "rate" in col_lower else "Duruma bağlı"
+                ),
                 "notlar": "Sağlık bağlamında dikkatli yorumlanmalı; klinik iddia yoktur.",
             }
         )
     dictionary_df = pd.DataFrame(rows)
-    (TABLES_DIR / "data_dictionary_table.md").write_text(dictionary_df.to_markdown(index=False), encoding="utf-8")
+    (TABLES_DIR / "data_dictionary_table.md").write_text(
+        dictionary_df.to_markdown(index=False), encoding="utf-8"
+    )
     from src.config import REPORTS_DIR
 
     report_lines = [
@@ -856,8 +930,12 @@ def _write_data_dictionary(df: pd.DataFrame) -> None:
 def _write_exec_reports(
     df: pd.DataFrame, country_col: str | None, incidence_col: str | None, mortality_col: str | None
 ) -> None:
-    total_cases = float(df[incidence_col].sum()) if incidence_col and incidence_col in df else np.nan
-    total_deaths = float(df[mortality_col].sum()) if mortality_col and mortality_col in df else np.nan
+    total_cases = (
+        float(df[incidence_col].sum()) if incidence_col and incidence_col in df else np.nan
+    )
+    total_deaths = (
+        float(df[mortality_col].sum()) if mortality_col and mortality_col in df else np.nan
+    )
     n_countries = int(df[country_col].nunique()) if country_col and country_col in df else 0
     top_country = (
         df.groupby(country_col)[incidence_col].sum().sort_values(ascending=False).head(1).index[0]

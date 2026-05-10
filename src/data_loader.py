@@ -26,7 +26,10 @@ def load_csv(path: Path, encoding: str = "utf-8") -> pd.DataFrame:
 
 
 def load_all_csvs(raw_dir: Path = RAW_DATA_DIR) -> list[LoadedDataset]:
-    return [LoadedDataset(source_file=path, dataframe=load_csv(path)) for path in discover_csv_files(raw_dir)]
+    return [
+        LoadedDataset(source_file=path, dataframe=load_csv(path))
+        for path in discover_csv_files(raw_dir)
+    ]
 
 
 def require_non_empty_datasets(datasets: list[LoadedDataset]) -> None:

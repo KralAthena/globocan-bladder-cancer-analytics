@@ -29,7 +29,9 @@ def add_engineered_features(df: pd.DataFrame) -> pd.DataFrame:
     mortality_col = _pick_col(cols, ["mortality", "death"])
 
     if incidence_col and mortality_col:
-        work["mortality_incidence_ratio"] = work[mortality_col] / work[incidence_col].replace(0, np.nan)
+        work["mortality_incidence_ratio"] = work[mortality_col] / work[incidence_col].replace(
+            0, np.nan
+        )
 
     if country_col:
         mapper = RegionMapper()
@@ -57,14 +59,18 @@ def add_engineered_features(df: pd.DataFrame) -> pd.DataFrame:
                 duplicates="drop",
             )
             label_map = {0: "Low", 1: "Medium", 2: "High"}
-            work["severity_band"] = pd.Series(codes, index=work.index).map(label_map).fillna("Unknown")
+            work["severity_band"] = (
+                pd.Series(codes, index=work.index).map(label_map).fillna("Unknown")
+            )
         else:
             work["severity_band"] = "Unknown"
 
     sex_col = _pick_col(cols, ["sex", "gender"])
     if country_col and sex_col and incidence_col:
         pivot = (
-            work.pivot_table(index=country_col, columns=sex_col, values=incidence_col, aggfunc="sum")
+            work.pivot_table(
+                index=country_col, columns=sex_col, values=incidence_col, aggfunc="sum"
+            )
             .reset_index()
             .rename_axis(None, axis=1)
         )

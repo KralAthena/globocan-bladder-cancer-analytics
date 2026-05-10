@@ -79,7 +79,9 @@ def build_schema_audit_report() -> tuple[pd.DataFrame, pd.DataFrame]:
         detail, summary = inspect_dataset(dataset)
         details.append(detail)
         summaries.append(summary.__dict__)
-        logger.info("Audited %s (%s rows, %s columns)", summary.file_name, summary.rows, summary.columns)
+        logger.info(
+            "Audited %s (%s rows, %s columns)", summary.file_name, summary.rows, summary.columns
+        )
 
     detail_df = pd.concat(details, ignore_index=True)
     summary_df = pd.DataFrame(summaries)
@@ -89,7 +91,9 @@ def build_schema_audit_report() -> tuple[pd.DataFrame, pd.DataFrame]:
     return summary_df, detail_df
 
 
-def _write_markdown_report(summary_df: pd.DataFrame, detail_df: pd.DataFrame, output_path: Path) -> None:
+def _write_markdown_report(
+    summary_df: pd.DataFrame, detail_df: pd.DataFrame, output_path: Path
+) -> None:
     lines = [
         "# Şema denetim raporu",
         "",

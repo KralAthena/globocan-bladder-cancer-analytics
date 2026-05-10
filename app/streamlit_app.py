@@ -477,8 +477,14 @@ with st.sidebar:
     with st.expander("Detay Filtreler", expanded=True):
         if country_col:
             ulke_ops_all = sorted(filtered_df[country_col].dropna().unique())
-            ulke_ara = st.text_input("Ülke ara", value="", key="sb_ulke_ara", placeholder="Örn: Turkey")
-            ulke_ops = [u for u in ulke_ops_all if ulke_ara.lower() in str(u).lower()] if ulke_ara else ulke_ops_all
+            ulke_ara = st.text_input(
+                "Ülke ara", value="", key="sb_ulke_ara", placeholder="Örn: Turkey"
+            )
+            ulke_ops = (
+                [u for u in ulke_ops_all if ulke_ara.lower() in str(u).lower()]
+                if ulke_ara
+                else ulke_ops_all
+            )
             ulkeler = st.multiselect(
                 "Ülke",
                 ulke_ops,
@@ -491,8 +497,14 @@ with st.sidebar:
             ulkeler = []
         if region_col:
             bolge_ops_all = sorted(filtered_df[region_col].dropna().unique())
-            bolge_ara = st.text_input("Bölge ara", value="", key="sb_bolge_ara", placeholder="Örn: Europe")
-            bolge_ops = [b for b in bolge_ops_all if bolge_ara.lower() in str(b).lower()] if bolge_ara else bolge_ops_all
+            bolge_ara = st.text_input(
+                "Bölge ara", value="", key="sb_bolge_ara", placeholder="Örn: Europe"
+            )
+            bolge_ops = (
+                [b for b in bolge_ops_all if bolge_ara.lower() in str(b).lower()]
+                if bolge_ara
+                else bolge_ops_all
+            )
             bolgeler = st.multiselect(
                 "Bölge",
                 bolge_ops,
@@ -526,7 +538,9 @@ with st.sidebar:
         else:
             yas_gruplari = []
 
-    aktif_filtre_sayisi = int(bool(ulkeler)) + int(bool(bolgeler)) + int(bool(cinsiyetler)) + int(bool(yas_gruplari))
+    aktif_filtre_sayisi = (
+        int(bool(ulkeler)) + int(bool(bolgeler)) + int(bool(cinsiyetler)) + int(bool(yas_gruplari))
+    )
     filtre_ozet_satirlari = []
     if ulkeler:
         filtre_ozet_satirlari.append(f"Ülke: {len(ulkeler)}")
@@ -536,11 +550,13 @@ with st.sidebar:
         filtre_ozet_satirlari.append(f"Cinsiyet: {len(cinsiyetler)}")
     if yas_gruplari:
         filtre_ozet_satirlari.append(f"Yaş: {len(yas_gruplari)}")
-    filtre_ozet = " | ".join(filtre_ozet_satirlari) if filtre_ozet_satirlari else "Henüz filtre seçilmedi"
+    filtre_ozet = (
+        " | ".join(filtre_ozet_satirlari) if filtre_ozet_satirlari else "Henüz filtre seçilmedi"
+    )
     st.markdown(
         f'<div class="yanpanel-kart"><div class="yanpanel-baslik">Filtre Özeti</div>'
         f'<div class="yanpanel-ozet">Aktif filtre: <b>{aktif_filtre_sayisi}</b><br>'
-        f'Görünen satır: <b>{len(filtered_df):,}</b><br>{filtre_ozet}</div></div>',
+        f"Görünen satır: <b>{len(filtered_df):,}</b><br>{filtre_ozet}</div></div>",
         unsafe_allow_html=True,
     )
 
@@ -553,7 +569,9 @@ quality = compute_data_quality_metrics(filtered_df)
 insights = generate_dynamic_insights(filtered_df)
 ai_brief = generate_ai_analysis_brief(filtered_df, metric_type=metric_type)
 ai_explain = explain_ai_risk_drivers(ai_brief)
-trend_projection = generate_metric_trend_projection(filtered_df, metric_type=metric_type, horizon_years=3)
+trend_projection = generate_metric_trend_projection(
+    filtered_df, metric_type=metric_type, horizon_years=3
+)
 
 if metric_type in {"count", "auto"}:
     st.markdown(
@@ -667,7 +685,10 @@ with ai_tablar[0]:
         st.markdown("#### Önerilen Aksiyonlar")
         for item in ai_brief["actions"]:
             st.markdown(f"- {item}")
-    if isinstance(ai_brief.get("priority_table"), pd.DataFrame) and not ai_brief["priority_table"].empty:
+    if (
+        isinstance(ai_brief.get("priority_table"), pd.DataFrame)
+        and not ai_brief["priority_table"].empty
+    ):
         st.markdown("#### AI Önceliklendirme Tablosu")
         st.dataframe(ai_brief["priority_table"], use_container_width=True, hide_index=True)
 
@@ -837,7 +858,11 @@ with tabs[0]:
         top_metric["kume_payi"] = (
             top_metric[selected_metric].cumsum() / top_metric[selected_metric].sum() * 100
         )
-        top3_payi = float(top_metric["pay"].head(3).sum()) if len(top_metric) >= 3 else float(top_metric["pay"].sum())
+        top3_payi = (
+            float(top_metric["pay"].head(3).sum())
+            if len(top_metric) >= 3
+            else float(top_metric["pay"].sum())
+        )
         lider_ulke = str(top_metric[country_col].iloc[0]) if not top_metric.empty else "N/A"
 
         fig_top = make_subplots(specs=[[{"secondary_y": True}]])
@@ -977,14 +1002,52 @@ with tabs[0]:
             )
             x_max = float(scatter_src[incidence_col].max())
             y_max = float(scatter_src[mortality_col].max())
-            fig_scat.add_shape(type="rect", x0=x_med, y0=y_med, x1=x_max, y1=y_max, fillcolor="rgba(239,68,68,0.08)", line_width=0)
-            fig_scat.add_shape(type="rect", x0=x_med, y0=0, x1=x_max, y1=y_med, fillcolor="rgba(14,165,233,0.06)", line_width=0)
-            fig_scat.add_shape(type="rect", x0=0, y0=y_med, x1=x_med, y1=y_max, fillcolor="rgba(245,158,11,0.06)", line_width=0)
-            fig_scat.add_shape(type="rect", x0=0, y0=0, x1=x_med, y1=y_med, fillcolor="rgba(34,197,94,0.05)", line_width=0)
+            fig_scat.add_shape(
+                type="rect",
+                x0=x_med,
+                y0=y_med,
+                x1=x_max,
+                y1=y_max,
+                fillcolor="rgba(239,68,68,0.08)",
+                line_width=0,
+            )
+            fig_scat.add_shape(
+                type="rect",
+                x0=x_med,
+                y0=0,
+                x1=x_max,
+                y1=y_med,
+                fillcolor="rgba(14,165,233,0.06)",
+                line_width=0,
+            )
+            fig_scat.add_shape(
+                type="rect",
+                x0=0,
+                y0=y_med,
+                x1=x_med,
+                y1=y_max,
+                fillcolor="rgba(245,158,11,0.06)",
+                line_width=0,
+            )
+            fig_scat.add_shape(
+                type="rect",
+                x0=0,
+                y0=0,
+                x1=x_med,
+                y1=y_med,
+                fillcolor="rgba(34,197,94,0.05)",
+                line_width=0,
+            )
 
             if len(scatter_src) >= 3:
-                slope, intercept = np.polyfit(scatter_src[incidence_col], scatter_src[mortality_col], 1)
-                x_line = np.linspace(float(scatter_src[incidence_col].min()), float(scatter_src[incidence_col].max()), 60)
+                slope, intercept = np.polyfit(
+                    scatter_src[incidence_col], scatter_src[mortality_col], 1
+                )
+                x_line = np.linspace(
+                    float(scatter_src[incidence_col].min()),
+                    float(scatter_src[incidence_col].max()),
+                    60,
+                )
                 y_line = slope * x_line + intercept
                 fig_scat.add_trace(
                     go.Scatter(
@@ -996,14 +1059,48 @@ with tabs[0]:
                         hovertemplate="Trend<extra></extra>",
                     )
                 )
-            q_hh = int(((scatter_src[incidence_col] >= x_med) & (scatter_src[mortality_col] >= y_med)).sum())
-            q_hl = int(((scatter_src[incidence_col] >= x_med) & (scatter_src[mortality_col] < y_med)).sum())
-            q_lh = int(((scatter_src[incidence_col] < x_med) & (scatter_src[mortality_col] >= y_med)).sum())
-            q_ll = int(((scatter_src[incidence_col] < x_med) & (scatter_src[mortality_col] < y_med)).sum())
-            fig_scat.add_annotation(x=x_med * 1.05, y=y_med * 1.08, text=f"Yüksek-Yüksek: {q_hh}", showarrow=False, bgcolor="#fee2e2")
-            fig_scat.add_annotation(x=x_med * 1.05, y=y_med * 0.65, text=f"Yüksek-Düşük: {q_hl}", showarrow=False, bgcolor="#e0f2fe")
-            fig_scat.add_annotation(x=x_med * 0.55, y=y_med * 1.08, text=f"Düşük-Yüksek: {q_lh}", showarrow=False, bgcolor="#ffedd5")
-            fig_scat.add_annotation(x=x_med * 0.55, y=y_med * 0.65, text=f"Düşük-Düşük: {q_ll}", showarrow=False, bgcolor="#dcfce7")
+            q_hh = int(
+                (
+                    (scatter_src[incidence_col] >= x_med) & (scatter_src[mortality_col] >= y_med)
+                ).sum()
+            )
+            q_hl = int(
+                ((scatter_src[incidence_col] >= x_med) & (scatter_src[mortality_col] < y_med)).sum()
+            )
+            q_lh = int(
+                ((scatter_src[incidence_col] < x_med) & (scatter_src[mortality_col] >= y_med)).sum()
+            )
+            q_ll = int(
+                ((scatter_src[incidence_col] < x_med) & (scatter_src[mortality_col] < y_med)).sum()
+            )
+            fig_scat.add_annotation(
+                x=x_med * 1.05,
+                y=y_med * 1.08,
+                text=f"Yüksek-Yüksek: {q_hh}",
+                showarrow=False,
+                bgcolor="#fee2e2",
+            )
+            fig_scat.add_annotation(
+                x=x_med * 1.05,
+                y=y_med * 0.65,
+                text=f"Yüksek-Düşük: {q_hl}",
+                showarrow=False,
+                bgcolor="#e0f2fe",
+            )
+            fig_scat.add_annotation(
+                x=x_med * 0.55,
+                y=y_med * 1.08,
+                text=f"Düşük-Yüksek: {q_lh}",
+                showarrow=False,
+                bgcolor="#ffedd5",
+            )
+            fig_scat.add_annotation(
+                x=x_med * 0.55,
+                y=y_med * 0.65,
+                text=f"Düşük-Düşük: {q_ll}",
+                showarrow=False,
+                bgcolor="#dcfce7",
+            )
             st.plotly_chart(grafik_stili(fig_scat), use_container_width=True)
 
     if country_col and selected_metric:
@@ -1067,7 +1164,11 @@ with tabs[0]:
                 hover_name=country_col,
                 color_continuous_scale=palet,
                 title=f"{secili_metrik_ad} Dünya Isı Haritası (Öncelik Sıralı)",
-                labels={selected_metric: secili_metrik_ad, "siralama": "Sıralama", "seviye": "Seviye"},
+                labels={
+                    selected_metric: secili_metrik_ad,
+                    "siralama": "Sıralama",
+                    "seviye": "Seviye",
+                },
                 hover_data={"siralama": True, selected_metric: ":,.0f", "seviye": True},
                 range_color=(q_low, q_high),
             )
@@ -1105,9 +1206,7 @@ with tabs[0]:
                     ),
                     name="Hotspot",
                     hovertemplate=(
-                        "<b>%{text}</b><br>"
-                        + f"{secili_metrik_ad}: "
-                        + "%{customdata[0]:,.0f}<br>"
+                        "<b>%{text}</b><br>" + f"{secili_metrik_ad}: " + "%{customdata[0]:,.0f}<br>"
                         "Sıralama: %{customdata[1]}<extra></extra>"
                     ),
                 )
@@ -1196,7 +1295,9 @@ with tabs[2]:
     st.subheader("Ülke Aykırı Değer ve Kıyas")
     if country_col:
         country_options = sorted(filtered_df[country_col].dropna().unique().tolist())
-        selected_country = st.selectbox("Ülke profili", country_options) if country_options else None
+        selected_country = (
+            st.selectbox("Ülke profili", country_options) if country_options else None
+        )
         brief_hedef = st.radio(
             "Rapor hedefi",
             ["Yönetici", "Araştırmacı"],

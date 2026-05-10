@@ -11,7 +11,9 @@ def descriptive_statistics(df: pd.DataFrame, metric_cols: list[str]) -> pd.DataF
     return df[available].describe().T
 
 
-def sex_group_difference(df: pd.DataFrame, sex_col: str, metric_col: str) -> dict[str, float | None]:
+def sex_group_difference(
+    df: pd.DataFrame, sex_col: str, metric_col: str
+) -> dict[str, float | None]:
     if sex_col not in df.columns or metric_col not in df.columns:
         return {"u_statistic": None, "p_value": None}
     males = df.loc[df[sex_col].str.lower() == "male", metric_col].dropna()
